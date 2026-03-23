@@ -1,0 +1,87 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/manrope";
+
+@custom-variant dark (&:is(.dark *));
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/typography';
+
+@theme {
+	--font-sans: "Manrope Variable", sans-serif;
+	--font-display: "Manrope Variable", sans-serif;
+	--color-slate-950: #10151d;
+	--color-slate-900: #17202b;
+	--color-slate-700: #415264;
+	--color-slate-500: #698092;
+	--color-cloud-100: #f3f5f6;
+	--color-cloud-200: #e5eaed;
+	--color-lime-400: #90c36b;
+	--color-lime-500: #6f9f4f;
+	--color-rust-400: #d97d4f;
+	--color-rust-500: #b75c32;
+	--color-sky-400: #5ca8d8;
+	--radius-sm: calc(var(--radius) * 0.7);
+	--radius-md: calc(var(--radius) * 0.9);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) * 1.35);
+	--radius-2xl: calc(var(--radius) * 1.8);
+	--radius-3xl: calc(var(--radius) * 2.2);
+}
+
+:root {
+	color: var(--color-slate-950);
+	background: radial-gradient(
+			circle at top left,
+			rgb(92 168 216 / 0.2),
+			transparent 34%
+		),
+		radial-gradient(
+			circle at top right,
+			rgb(144 195 107 / 0.18),
+			transparent 28%
+		), linear-gradient(180deg, #f8faf9 0%, #edf2f4 100%);
+	font-family: var(--font-sans);
+	--background: oklch(1 0 0);
+	--foreground: oklch(0.145 0 0);
+	--card: oklch(1 0 0);
+	--card-foreground: oklch(0.145 0 0);
+	--popover: oklch(1 0 0);
+	--popover-foreground: oklch(0.145 0 0);
+	--primary: oklch(0.205 0 0);
+	--primary-foreground: oklch(0.985 0 0);
+	--secondary: oklch(0.97 0 0);
+	--secondary-foreground: oklch(0.205 0 0);
+	--muted: oklch(0.97 0 0);
+	--muted-foreground: oklch(0.556 0 0);
+	--accent: oklch(0.97 0 0);
+	--accent-foreground: oklch(0.205 0 0);
+	--destructive: oklch(0.577 0.245 27.325);
+	--border: oklch(0.922 0 0);
+	--input: oklch(0.922 0 0);
+	--ring: oklch(0.708 0 0);
+	--radius: 0.75rem;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	min-height: 100vh;
+}
+
+@layer base {
+	* {
+		border-color: var(--border);
+		outline-color: color-mix(in oklab, var(--ring) 50%, transparent);
+	}
+
+	body {
+		background: var(--background);
+		color: var(--foreground);
+	}
+
+	html {
+		font-family: var(--font-sans);
+	}
+}

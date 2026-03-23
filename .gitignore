@@ -1,0 +1,12 @@
+node_modules/
+.DS_Store
+.env
+.env.*
+!.env.example
+.svelte-kit/
+apps/web/.svelte-kit/
+build/
+apps/web/build/
+coverage/
+dist/
+.turbo/
