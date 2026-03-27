@@ -2,6 +2,12 @@
 
 Squads is a local sports and activity league platform for facilities, organizers, and players.
 
+## Requirements
+
+- `mise`
+- `Docker` with `docker compose`
+- `Tailscale` for tailnet access
+
 ## Locked stack
 
 - `SvelteKit` + `Svelte 5`
@@ -23,15 +29,30 @@ Squads is a local sports and activity league platform for facilities, organizers
 
 ## Quick start
 
-1. `cp .env.example .env`
-2. `mise install`
-3. `mise run install`
-4. `mise run docker:up`
-5. `mise run db:push`
-6. `mise run seed`
-7. `mise run dev`
+1. Copy the example environment file:
 
-Use `mise run dev:docker` to run the whole app stack in Docker with Bun SSR.
+```bash
+cp .env.example .env
+```
+
+2. Update `.env` for your machine:
+
+```dotenv
+BETTER_AUTH_URL=https://<device>.<tailnet>.ts.net:1601
+BETTER_AUTH_TRUSTED_ORIGINS=http://localhost:1601,https://<device>.<tailnet>.ts.net:1601
+```
+
+3. Install the toolchain and dependencies:
+
+```bash
+mise install
+mise run install
+```
+
+4. Choose a development workflow:
+
+- `mise run dev` for the web app on your host machine with Docker-managed support services
+- `mise run dev:docker` for the entire stack in Docker with hot reload
 
 ## Product focus
 
@@ -41,14 +62,126 @@ Use `mise run dev:docker` to run the whole app stack in Docker with Bun SSR.
 - Weekly recurring schedules with generated sessions
 - Individual and team league formats
 
+## Local development
+
+Run the supporting services in Docker and the web app on your host machine.
+
+Start:
+
+```bash
+mise run docker:up
+mise run db:push
+mise run seed
+mise run dev
+```
+
+`mise run db:push` may prompt before applying schema changes. Accept the prompt, then run `mise run seed`.
+
+App URLs:
+
+- Web app: `http://localhost:1601`
+- Mailpit: `http://localhost:1604`
+- MinIO console: `http://localhost:1606`
+
+Stop supporting services:
+
+```bash
+mise run docker:down
+```
+
+Reset local infrastructure data:
+
+```bash
+docker compose down -v
+```
+
+The app supports hot reload in this mode. Leave the Docker services running while you edit files locally.
+
+## Full Docker development
+
+Run the entire app stack inside Docker with hot reload.
+
+Start:
+
+```bash
+mise run dev:docker
+```
+
+This task runs detached. Follow the app logs with:
+
+```bash
+docker compose logs -f web
+```
+
+In another shell, initialize the database if needed:
+
+```bash
+mise run db:push
+mise run seed
+```
+
+`mise run db:push` may prompt before applying schema changes. Accept the prompt, then run `mise run seed`.
+
+Open:
+
+- Web app: `http://localhost:1601`
+- Mailpit: `http://localhost:1604`
+- MinIO console: `http://localhost:1606`
+
+Stop:
+
+```bash
+mise run docker:down
+```
+
+Reset all Docker data:
+
+```bash
+docker compose down -v
+```
+
+The stack is safe to leave running during development. Code changes are picked up by the containerized Vite dev server.
+
+## Tailscale access
+
+Expose the web app to your tailnet after either local or full Docker development is running.
+
+This repo uses the same port locally and over Tailscale so multiple projects can share one tailnet node without colliding on `443`.
+
+Start Tailscale Serve:
+
+```bash
+mise run tailscale:up
+```
+
+Check status:
+
+```bash
+mise run tailscale:status
+```
+
+Stop serving over Tailscale:
+
+```bash
+mise run tailscale:down
+```
+
+Open the app from another device on your tailnet:
+
+```text
+https://<device>.<tailnet>.ts.net:1601
+```
+
+Use the full `https://` URL. This setup serves HTTPS on port `1601`; `http://` requests to the tailnet hostname will fail.
+
 ## Core commands
 
-- `mise run dev` - start the SvelteKit app locally
-- `mise run lint` - run Biome linting
-- `mise run format` - format the repo with Biome
-- `mise run check` - run Svelte and TypeScript checks
-- `mise run test` - run Bun tests
-- `mise run build` - build the SSR app
-- `mise run db:generate` - generate Drizzle SQL migrations
-- `mise run db:migrate` - apply Drizzle migrations
-- `mise run db:studio` - open Drizzle Studio
+```bash
+mise run check
+mise run lint
+mise run test
+mise run build
+mise run db:generate
+mise run db:migrate
+mise run db:studio
+```
