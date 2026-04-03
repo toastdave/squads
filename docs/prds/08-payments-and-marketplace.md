@@ -16,6 +16,7 @@ Enable organizers and facilities to run paid leagues with Stripe Connect while t
 - Paid league publishing is blocked until payout details are ready.
 - Membership status is driven by confirmed payment state, not client redirects.
 - Payment and refund flows are idempotent and auditable.
+- Stripe integration guidance must be validated against official Stripe docs even when a local skill is installed.
 
 ## Task breakdown
 
@@ -24,6 +25,7 @@ Enable organizers and facilities to run paid leagues with Stripe Connect while t
 - Create checkout sessions with application fees.
 - Process Stripe webhooks into local checkout, payment, refund, and membership records.
 - Add payout readiness UI and payment audit views.
+- Validate the external Stripe skill installed from `skills.sh`; if it does not cover Squads Connect marketplace needs well enough, create a repo-local Stripe Connect skill later.
 
 ## Acceptance criteria
 

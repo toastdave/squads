@@ -10,3 +10,5 @@ apps/web/build/
 coverage/
 dist/
 .turbo/
+.mise.local.toml
+*.log

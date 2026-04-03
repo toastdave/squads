@@ -23,6 +23,7 @@ Create the technical and design foundation for a fast-moving SvelteKit monolith 
 - Create workspace scripts, package boundaries, and repository conventions.
 - Set up Biome, TypeScript checks, and baseline test entrypoints.
 - Containerize Postgres, object storage, mail testing, and SSR runtime.
+- Add repo-level agent guidance and references for product docs, official library docs, and installed skills.
 - Add seed scripts and fake data fixtures for sports league demos.
 - Define environment variables for auth, billing, storage, and notifications.
 - Add CI-ready commands for install, check, lint, test, and build.
